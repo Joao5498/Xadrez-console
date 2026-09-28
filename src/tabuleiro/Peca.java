@@ -1,6 +1,6 @@
 package tabuleiro;
 
-public class Peca {
+ public abstract class Peca {
     public Posicao posicao;
     public Cor cor;
     public int qteMovimentos;
@@ -33,7 +33,7 @@ public class Peca {
         return qteMovimentos;
     }
 
-    public void setQteMovimentos(int qteMovimentos) {
+    protected void setQteMovimentos(int qteMovimentos) {
         this.qteMovimentos = qteMovimentos;
     }
 
@@ -41,11 +41,14 @@ public class Peca {
         return tab;
     }
 
-    public void setTab(Tabuleiro tab) {
+    protected void setTab(Tabuleiro tab) {
         this.tab = tab;
     }
 
     public void incrementaMovimentos(){
         qteMovimentos++;
     }
+
+    public abstract boolean [][] movimentosPossiveis();
+
 }
